@@ -1,5 +1,5 @@
 ---
-name: make-this-clear
+name: rewrite-message-from-perspective
 description: Rewrite a message from the recipient's perspective, assuming they have no prior context.
 disable-model-invocation: true
 ---

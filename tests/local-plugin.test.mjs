@@ -13,8 +13,8 @@ const skillRoot = path.join(pluginRoot, "skills");
 const AGENT_PLUGIN_SCHEMA =
   "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 
-const expectedMakeThisClearSkill = `---
-name: make-this-clear
+const expectedRewriteMessageFromPerspectiveSkill = `---
+name: rewrite-message-from-perspective
 description: Rewrite a message from the recipient's perspective, assuming they have no prior context.
 disable-model-invocation: true
 ---
@@ -114,10 +114,10 @@ test("kaleb-skills plugin ships the frozen reviewed skills and notices", async (
     "bro",
     "find-context7-docs",
     "i-have-adhd",
-    "make-this-clear",
     "obsidian-cli",
     "obsidian-markdown",
     "prune-for-agents",
+    "rewrite-message-from-perspective",
     "skill-creator",
     "skill-grill",
   ]);
@@ -163,7 +163,7 @@ test("kaleb-skills plugin ships the frozen reviewed skills and notices", async (
   assert.match(license, /Copyright \(c\) 2021 Upstash, Inc\./);
 
   const expectedSkills = new Map([
-    ["make-this-clear", expectedMakeThisClearSkill],
+    ["rewrite-message-from-perspective", expectedRewriteMessageFromPerspectiveSkill],
     ["prune-for-agents", expectedPruneForAgentsSkill],
     ["skill-grill", expectedSkillGrill],
   ]);
