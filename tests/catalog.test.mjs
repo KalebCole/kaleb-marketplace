@@ -6,6 +6,7 @@ import test from "node:test";
 import {
   generateClaudeCatalog,
   generateCopilotCatalog,
+  loadCanonicalCatalog,
   renderJson,
 } from "../scripts/catalog.mjs";
 import { catalogFixture, repoRoot, run } from "./fixtures.mjs";
@@ -81,27 +82,23 @@ test("generateClaudeCatalog preserves external URL source details", () => {
   assert.equal("policy" in generated.plugins[0], false);
 });
 
-test("generators track an external upstream branch", () => {
-  const catalog = {
-    ...baseCatalog,
-    plugins: [{
-      name: "mattpocock-skills",
-      source: {
-        source: "url",
-        url: "https://github.com/mattpocock/skills.git",
-        ref: "main",
-      },
-      policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" },
-      category: "Developer Tools",
-    }],
-  };
+test("generators use this marketplace's stored Matt package for both clients", async () => {
+  const catalog = await loadCanonicalCatalog(repoRoot);
+  const entry = catalog.plugins.find(({ name }) => name === "mattpocock-skills");
+  assert.deepEqual(entry.source, {
+    source: "git-subdir",
+    url: "https://github.com/KalebCole/kaleb-marketplace.git",
+    path: "plugins/mattpocock-skills",
+    ref: "main",
+  });
 
-  assert.deepEqual(generateCopilotCatalog(catalog).plugins[0].source, {
-    source: "github", repo: "mattpocock/skills", ref: "main",
+  assert.deepEqual(generateCopilotCatalog(catalog).plugins.find(({ name }) => name === entry.name).source, {
+    source: "github",
+    repo: "KalebCole/kaleb-marketplace",
+    path: "plugins/mattpocock-skills",
+    ref: "main",
   });
-  assert.deepEqual(generateClaudeCatalog(catalog).plugins[0].source, {
-    source: "url", url: "https://github.com/mattpocock/skills.git", ref: "main",
-  });
+  assert.deepEqual(generateClaudeCatalog(catalog).plugins.find(({ name }) => name === entry.name).source, entry.source);
 });
 
 test("generators preserve a tracked external subdirectory for each client", () => {

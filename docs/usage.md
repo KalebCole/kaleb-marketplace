@@ -49,13 +49,11 @@ authentication and tool permissions.
 See the [OpenAI plugin guide](https://developers.openai.com/plugins/build/plugins)
 for marketplace registration, project trust, and hook requirements.
 
-The stored `kaleb-skills` package follows Agent Plugins 1.0 and tracks this
-repository's `main` branch. Other catalog entries track their upstream `main`
-branches. Installed clients can receive new package revisions when they refresh
-the marketplace. The copied third-party skills inside `kaleb-skills` change
-when a proposed source-copy update is merged into this repository.
-Successful validation for one client is not proof of support for another
-client.
+The stored `kaleb-skills` and `mattpocock-skills` packages track this repository's
+`main` branch. The other catalog entries track their upstream `main` branches.
+Installed clients can receive new package revisions when they refresh the
+marketplace. Successful validation for one client is not proof of support for
+another client.
 
 ### ADHD output skill
 
@@ -70,23 +68,24 @@ updated bundle is installed to avoid duplicate entries.
 
 ### Matt Pocock's skills
 
-The `mattpocock-skills` entry uses Matt's upstream plugin and its published
-skill list. It currently includes 27 skills. Skills under `skills/in-progress`
-and `skills/misc` are currently excluded from Matt's manifest and are not
-installed through this entry.
+The `mattpocock-skills` entry installs a filtered copy of Matt's published
+plugin stored in this repository. It includes 26 published skills. Matt's
+`handoff` is excluded on every sync because `kaleb-skills` 2.7.0 provides
+Mitchell Hashimoto's `handoff` prompt. Skills under `skills/in-progress` and
+`skills/misc` are unpublished and are not installed.
+
+Updates to Matt's other skills reach the marketplace after the scheduled
+sync pull request is reviewed and merged into this repository's `main` branch.
 
 For automatic updates to tracked plugins, enable marketplace auto-update in
-Claude Code's
-Marketplaces tab. In Copilot CLI, set `autoUpdate: true` for
+Claude Code's Marketplaces tab. In Copilot CLI, set `autoUpdate: true` for
 `kaleb-marketplace` in your user-level `extraKnownMarketplaces` settings;
-repository settings cannot enable it. Matt's upstream guide says Codex refreshes
-his plugin at startup. If your Codex install does not, run
+repository settings cannot enable it. In Codex, you can refresh with
 `codex plugin marketplace upgrade kaleb-marketplace` and start a new session.
 Each client loads a new revision on its own schedule, so their versions can
 briefly differ.
 
-See [Matt's installation guide](https://github.com/mattpocock/skills#installation-30-second-setup),
-[Claude Code update settings](https://code.claude.com/docs/en/discover-plugins#keep-plugins-updated),
+See [Claude Code update settings](https://code.claude.com/docs/en/discover-plugins#keep-plugins-updated)
 and [Copilot CLI update settings](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference).
 
 ## Native installation
@@ -111,6 +110,5 @@ copilot plugin update --all
 ```
 
 A marketplace refresh can pick up a new revision of any tracked branch,
-including this repository's `kaleb-skills` package. Its copied third-party
-skills change only through a separate, explicit source-copy review. The
-scheduled job proposes updates to those copies in pull requests.
+including this repository's stored packages. The scheduled syncs propose
+upstream updates to those packages in pull requests for review.

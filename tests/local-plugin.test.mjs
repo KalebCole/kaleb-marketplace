@@ -13,6 +13,19 @@ const skillRoot = path.join(pluginRoot, "skills");
 const AGENT_PLUGIN_SCHEMA =
   "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 
+const expectedHandoffSkill = `---
+name: handoff
+description: Write a markdown handoff prompt for another highly capable, trusted agent to copy and paste.
+disable-model-invocation: true
+---
+
+Prompt from Mitchell Hashimoto. Artifact linking from Matt Pocock.
+
+This plan sounds good. Make me a handoff prompt for another highly capable, trusted agent to work on as a markdown artifact. I'll copy and paste it myself. Don't be overly defensive, trust the agent.
+
+Do not duplicate content already captured in other artifacts (files, PRs, issues, plans, docs, commits, URLs). Reference them by path or link instead.
+`;
+
 const expectedRewriteMessageFromPerspectiveSkill = `---
 name: rewrite-message-from-perspective
 description: Rewrite a message from the recipient's perspective, assuming they have no prior context.
@@ -113,6 +126,7 @@ test("kaleb-skills plugin ships the frozen reviewed skills and notices", async (
   assert.deepEqual(skillDirectories, [
     "bro",
     "find-context7-docs",
+    "handoff",
     "i-have-adhd",
     "obsidian-cli",
     "obsidian-markdown",
@@ -163,6 +177,7 @@ test("kaleb-skills plugin ships the frozen reviewed skills and notices", async (
   assert.match(license, /Copyright \(c\) 2021 Upstash, Inc\./);
 
   const expectedSkills = new Map([
+    ["handoff", expectedHandoffSkill],
     ["rewrite-message-from-perspective", expectedRewriteMessageFromPerspectiveSkill],
     ["prune-for-agents", expectedPruneForAgentsSkill],
     ["skill-grill", expectedSkillGrill],
@@ -208,10 +223,9 @@ test("kaleb-skills plugin ships the frozen reviewed skills and notices", async (
     );
   }
 
-  assert.deepEqual(
-    await readdir(path.join(skillRoot, "skill-grill")),
-    ["SKILL.md"],
-  );
+  for (const skillName of ["handoff", "skill-grill"]) {
+    assert.deepEqual(await readdir(path.join(skillRoot, skillName)), ["SKILL.md"]);
+  }
 
 });
 

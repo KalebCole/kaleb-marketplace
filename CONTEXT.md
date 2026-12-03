@@ -7,9 +7,9 @@ cross-client compatibility.
 ## Language
 
 **Local Stored Plugin**:
-An independently installable Agent Plugins 1.0 package stored under
-`plugins/<name>/`. It contains a root `plugin.json` and portable components in
-fixed standard locations.
+An independently installable package stored under `plugins/<name>/`.
+Agent Plugins 1.0 packages use a root `plugin.json` and standard component
+locations. The filtered Matt Pocock package preserves its native layout.
 _Avoid_: bundle, copied external repository
 
 **Maintained External Plugin Reference**:
@@ -42,12 +42,13 @@ _Avoid_: maintained external reference
 
 ## Current scope
 
-- `kaleb-skills` is the only Local Stored Plugin. Its catalog entry tracks this
-  repository's `main` branch for package updates; its copied skills remain
-  frozen until changed in this repository.
-- Humanizer, Visual Explainer, show-me, and i-have-adhd are Maintained External Plugin
+- `kaleb-skills` and `mattpocock-skills` are Local Stored Plugins that track
+  this repository's `main` branch. Upstream updates reach clients after their
+  respective sync pull requests are reviewed and merged.
+- Humanizer, Visual Explainer, and show-me are Maintained External Plugin
   References.
-- Matt Pocock's published plugin follows his upstream branch and currently
-  supplies the 27 skills in his manifest.
+- The filtered Matt Pocock package contains 26 published skills. Every sync
+  omits Matt's `handoff` because `kaleb-skills` provides Mitchell Hashimoto's
+  prompt. Matt's `skills/in-progress` and `skills/misc` trees are unpublished.
 - Impeccable is documented through its Native External Installer.
 - Client catalogs preserve each upstream plugin's native package layout.

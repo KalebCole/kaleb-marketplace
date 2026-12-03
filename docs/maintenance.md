@@ -79,11 +79,11 @@ No result is described as proof of cross-client compatibility.
 
 ## External updates
 
-Catalog entries track their source repositories' `main` branches, including
-`kaleb-skills` in this repository. Installed clients can receive new package
-revisions on a marketplace refresh. The separate live check verifies that each
-tracked branch exists and still contains its required package markers. Frozen
-skill copies remain in this repository until their contents are updated here.
+Catalog entries track `main` in the repository that publishes their package.
+For `kaleb-skills` and `mattpocock-skills`, that is this marketplace repository.
+Installed clients can receive new package revisions on a marketplace refresh.
+The separate live check verifies that each catalog branch exists and contains
+its required package markers.
 
 `.github/workflows/sync-copied-skills.yml` runs each Tuesday and can run
 manually. It compares the copied skill directories with the current source
@@ -93,7 +93,16 @@ commits, and validates the package before it publishes a pull request for
 review. A license change stops the sync for manual review. The workflow does
 not merge its pull request.
 
-After publication, the updater explicitly dispatches `validate.yml` on its
+`.github/workflows/sync-mattpocock-skills.yml` runs each Tuesday and can also
+run manually. It clones `mattpocock/skills` at `main`, rebuilds the native
+package from its published manifest, and records the source commit. The script
+excludes `skills/productivity/handoff` from the manifest and package every
+time. The workflow validates the result and opens or updates the separate
+`automation/sync-mattpocock-skills` pull request for review. A change to the
+upstream `LICENSE` stops the sync for manual review. Preview a sync with
+`node scripts/sync-mattpocock-skills.mjs --dry-run`.
+
+After publication, each updater explicitly dispatches `validate.yml` on its
 branch. A push made with `GITHUB_TOKEN` does not start another push workflow,
 and an automatic pull-request workflow can require approval. Explicit
 dispatch starts the cross-OS check without a new token or a ruleset change.

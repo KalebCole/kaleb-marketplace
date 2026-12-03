@@ -62,8 +62,9 @@
     {
       "name": "mattpocock-skills",
       "source": {
-        "source": "url",
-        "url": "https://github.com/mattpocock/skills.git",
+        "source": "git-subdir",
+        "url": "https://github.com/KalebCole/kaleb-marketplace.git",
+        "path": "plugins/mattpocock-skills",
         "ref": "main"
       },
       "policy": {
