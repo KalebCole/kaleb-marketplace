@@ -51,7 +51,8 @@
       "name": "mattpocock-skills",
       "source": {
         "source": "github",
-        "repo": "mattpocock/skills",
+        "repo": "KalebCole/kaleb-marketplace",
+        "path": "plugins/mattpocock-skills",
         "ref": "main"
       },
       "category": "Developer Tools"

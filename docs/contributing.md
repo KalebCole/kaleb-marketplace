@@ -4,7 +4,8 @@ Kaleb Marketplace accepts three kinds of change.
 
 ## Local stored plugin
 
-Place an independently installable package at `plugins/<name>/`. It must have:
+Place an independently installable package at `plugins/<name>/`. For packages
+that use Agent Plugins 1.0, include:
 
 - `plugin.json` using the Agent Plugins 1.0 schema;
 - each skill at `skills/<name>/SKILL.md`;
@@ -22,11 +23,23 @@ pull request. Review the content and license before merging it.
 `kaleb-skills` contains skills only. Validation rejects hook declarations,
 `hooks` directories, and `hooks.json` files anywhere in that package.
 
+### Filtered Matt Pocock package
+
+`mattpocock-skills` is the documented exception to keeping external packages
+in their upstream repositories. Its stored copy preserves the native
+`.claude-plugin/plugin.json`, nested skill directories, and upstream license.
+The sync copies only manifest-listed skill directories and their supporting
+files, omitting `skills/productivity/handoff` every time because
+`kaleb-skills` provides the replacement. Review sync pull requests before
+merging them into this repository's `main` branch, which clients track.
+
 ## Maintained external plugin reference
 
 Add a native source to `.agents/plugins/marketplace.json`. External plugins
 track their upstream branches so installed clients can receive updates.
-Do not copy the external package into this repository. Before listing it:
+Do not copy the external package into this repository; the filtered Matt
+Pocock package above is a deliberate exception. Before listing an external
+reference:
 
 1. verify the tracked branch exists;
 2. verify the package markers required by each target client;

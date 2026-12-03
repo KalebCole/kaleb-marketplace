@@ -10,6 +10,7 @@ import {
   verifyExternalSource,
 } from "../scripts/validate-marketplace.mjs";
 import { loadCanonicalCatalog } from "../scripts/catalog.mjs";
+import { catalogFixture } from "./fixtures.mjs";
 
 test("show-me validates its upstream subdirectory package and rejects missing skills", async () => {
   const catalog = await loadCanonicalCatalog();
@@ -106,33 +107,62 @@ test("verifyExternalSource reports an unavailable tracked branch", async () => {
   );
 });
 
-test("verifyExternalSource checks Matt's tracked branch and package markers", async () => {
-  const entry = {
-    name: "mattpocock-skills",
-    source: {
-      source: "url",
-      url: "https://github.com/mattpocock/skills.git",
-      ref: "main",
-    },
-  };
+test("verifyExternalSource checks Matt's stored package on this marketplace's main branch", async () => {
+  const catalog = await loadCanonicalCatalog();
+  const entry = catalog.plugins.find(({ name }) => name === "mattpocock-skills");
   const requested = [];
-  const available = async (url) => {
+
+  await verifyExternalSource(entry, async (url) => {
     requested.push(url);
     return { ok: true };
-  };
+  });
 
-  await verifyExternalSource(entry, available);
+  const base = "https://api.github.com/repos/KalebCole/kaleb-marketplace";
+  const contents = `${base}/contents/plugins/mattpocock-skills`;
+  assert.deepEqual(requested, [
+    `${base}/commits/main`,
+    `${contents}/.claude-plugin/plugin.json?ref=main`,
+    `${contents}/skills/engineering/grill-with-docs/SKILL.md?ref=main`,
+    `${contents}/skills/productivity/grill-me/SKILL.md?ref=main`,
+    `${contents}/LICENSE?ref=main`,
+    `${contents}/THIRD_PARTY_NOTICES.md?ref=main`,
+  ]);
+});
 
-  assert.deepEqual(
-    requested.map((url) => new URL(url).pathname),
-    [
-      "/repos/mattpocock/skills/commits/main",
-      "/repos/mattpocock/skills/contents/.claude-plugin/plugin.json",
-      "/repos/mattpocock/skills/contents/skills/engineering/grill-with-docs/SKILL.md",
-      "/repos/mattpocock/skills/contents/skills/productivity/grill-me/SKILL.md",
-      "/repos/mattpocock/skills/contents/LICENSE",
-    ],
-  );
+test("validateLocalPlugins accepts Matt's native layout and requires the published skills to exist", async (t) => {
+  const catalog = await loadCanonicalCatalog();
+  const entry = catalog.plugins.find(({ name }) => name === "mattpocock-skills");
+  const root = await catalogFixture(t, [entry]);
+  const plugin = path.join(root, entry.source.path);
+  const manifestPath = path.join(plugin, ".claude-plugin/plugin.json");
+  const skill = "./skills/engineering/example";
+  const handoff = "./skills/productivity/handoff";
+  const skillFile = path.join(plugin, skill, "SKILL.md");
+  const manifest = { name: entry.name, skills: [skill] };
+  await mkdir(path.dirname(manifestPath), { recursive: true });
+  await mkdir(path.dirname(skillFile), { recursive: true });
+  await writeFile(manifestPath, JSON.stringify(manifest));
+  for (const name of ["LICENSE", "THIRD_PARTY_NOTICES.md"]) {
+    await writeFile(path.join(plugin, name), "Fixture\n");
+  }
+  await writeFile(skillFile, "---\nname: example\ndescription: Fixture skill.\n---\n");
+
+  const validate = () => validateLocalPlugins(root, { plugins: [entry] });
+  await validate();
+
+  await t.test("missing listed SKILL.md", async () => {
+    await writeFile(manifestPath, JSON.stringify({ ...manifest, skills: [skill, "./skills/engineering/missing"] }));
+    await assert.rejects(validate, /missing.*SKILL\.md/);
+  });
+  await t.test("handoff listed in the manifest", async () => {
+    await writeFile(manifestPath, JSON.stringify({ ...manifest, skills: [skill, handoff] }));
+    await assert.rejects(validate, /manifest must exclude skills\/productivity\/handoff/);
+  });
+  await t.test("unlisted handoff directory in the stored tree", async () => {
+    await writeFile(manifestPath, JSON.stringify(manifest));
+    await mkdir(path.join(plugin, handoff), { recursive: true });
+    await assert.rejects(validate, /package must exclude skills\/productivity\/handoff/);
+  });
 });
 
 test("kaleb-skills rejects packaged hooks and manifest hook declarations", async (t) => {

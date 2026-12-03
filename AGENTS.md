@@ -21,8 +21,10 @@ clients. Keep changes focused on marketplace maintenance.
   skills, license, and notices described in `docs/contributing.md`.
 - External plugins track their upstream branch so installed clients can
   receive new releases when they refresh the marketplace.
-- The `kaleb-skills` entry tracks this repository's `main` branch; update its
-  copied skills through the scheduled source-copy PR before they reach clients.
+- `kaleb-skills` and the filtered `mattpocock-skills` package track this
+  repository's `main` branch. Review their separate sync PRs before merging.
+  For Matt's native layout and the `handoff` exclusion, see
+  `docs/contributing.md`.
 - When adding an external entry, add its required package markers to
   `scripts/validate-marketplace.mjs`.
 

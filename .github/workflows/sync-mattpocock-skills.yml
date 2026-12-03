@@ -1,0 +1,69 @@
+name: Sync Matt Pocock's skills
+
+on:
+  schedule:
+    - cron: "43 10 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: sync-mattpocock-skills
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: npm ci
+
+      - name: Sync filtered upstream package
+        run: |
+          node scripts/sync-mattpocock-skills.mjs
+          git add -- plugins/mattpocock-skills
+
+      - name: Validate filtered package before publication
+        run: npm run check
+
+      - name: Open or update pull request
+        if: ${{ success() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --cached --quiet -- plugins/mattpocock-skills; then
+            echo "No changes to the filtered package"
+            exit 0
+          fi
+
+          branch="automation/sync-mattpocock-skills"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "chore: sync Matt Pocock's published skills"
+          git fetch origin "$branch" || true
+          git push --force-with-lease origin "HEAD:$branch"
+
+          if [[ -z "$(gh pr list --head "$branch" --json number --jq '.[0].number')" ]]; then
+            gh pr create \
+              --base main \
+              --head "$branch" \
+              --title "chore: sync Matt Pocock's published skills" \
+              --body "Updates the stored plugin from Matt Pocock's main branch and records the source commit. The sync omits handoff. Review the copied content and license notices before merging."
+          fi
+
+          gh workflow run validate.yml --ref "$branch"

@@ -29,17 +29,28 @@ test("the required validation gate rejects failed, cancelled, skipped, and missi
   }
 });
 
-test("source sync validates before publication and explicitly requests branch CI", async () => {
-  const validation = await workflow("validate.yml");
-  assert.ok(Object.hasOwn(validation.on, "workflow_dispatch"));
-  const sync = await workflow("sync-copied-skills.yml");
-  assert.equal(sync.permissions.actions, "write");
-  const steps = sync.jobs.sync.steps;
-  const copy = steps.findIndex((step) => step.run === "node scripts/sync-copied-skills.mjs");
-  const check = steps.findIndex((step) => step.run === "npm run check");
-  const publish = steps.findIndex((step) => step.run?.includes("git push"));
-  assert.ok(copy >= 0 && copy < check && check < publish);
-  const body = steps[publish].run;
-  assert.ok(body.indexOf("gh workflow run") > body.indexOf("gh pr create"));
-  assert.match(body, /gh workflow run validate\.yml --ref "\$branch"/);
-});
+for (const name of ["sync-copied-skills", "sync-mattpocock-skills"]) {
+  test(`${name} validates before publication and explicitly requests branch CI`, async () => {
+    const validation = await workflow("validate.yml");
+    assert.ok(Object.hasOwn(validation.on, "workflow_dispatch"));
+    const sync = await workflow(`${name}.yml`);
+    assert.ok(Object.hasOwn(sync.on, "workflow_dispatch"));
+    assert.ok(sync.on.schedule.length);
+    assert.equal(sync.permissions.actions, "write");
+    const steps = sync.jobs.sync.steps;
+    const copy = steps.findIndex((step) => step.run?.split("\n").includes(`node scripts/${name}.mjs`));
+    const check = steps.findIndex((step) => step.run === "npm run check");
+    const publish = steps.findIndex((step) => step.run?.includes("git push"));
+    assert.ok(copy >= 0 && copy < check && check < publish);
+    const body = steps[publish].run;
+    assert.ok(body.indexOf("gh workflow run") > body.indexOf("gh pr create"));
+    assert.match(body, /gh workflow run validate\.yml --ref "\$branch"/);
+
+    if (name === "sync-mattpocock-skills") {
+      assert.deepEqual(steps.flatMap((step) => step.run?.match(/^git add .*$/gm) ?? []), [
+        "git add -- plugins/mattpocock-skills",
+      ]);
+      assert.match(body, /branch="automation\/sync-mattpocock-skills"/);
+    }
+  });
+}

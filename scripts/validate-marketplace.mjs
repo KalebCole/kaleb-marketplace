@@ -11,10 +11,11 @@ import Ajv2020 from "ajv/dist/2020.js";
 import yaml from "js-yaml";
 
 import { checkGeneratedFiles, loadCanonicalCatalog } from "./catalog.mjs";
+import { excludedSkillPaths, mattManifestPath, mattPluginPath, nativeSkillPath } from "./sync-mattpocock-skills.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const run = promisify(execFile);
-const externalMarkers = {
+const packageMarkers = {
   "kaleb-skills": [
     "plugins/kaleb-skills/plugin.json",
     "plugins/kaleb-skills/skills/bro/SKILL.md",
@@ -33,11 +34,12 @@ const externalMarkers = {
     "LICENSE",
   ],
   "mattpocock-skills": [
-    ".claude-plugin/plugin.json",
+    mattManifestPath,
     "skills/engineering/grill-with-docs/SKILL.md",
     "skills/productivity/grill-me/SKILL.md",
     "LICENSE",
-  ],
+    "THIRD_PARTY_NOTICES.md",
+  ].map((marker) => `${mattPluginPath}/${marker}`),
 };
 
 function githubRepo(url) {
@@ -84,6 +86,32 @@ async function assertContained(rootPath, candidatePath) {
   }
 }
 
+async function validateMattPlugin(pluginRoot) {
+  const manifest = JSON.parse(await readFile(path.join(pluginRoot, mattManifestPath), "utf8"));
+  if (manifest.name !== "mattpocock-skills" || !Array.isArray(manifest.skills) || !manifest.skills.length) {
+    throw new Error("mattpocock-skills must have a native manifest listing its skills");
+  }
+
+  const skills = manifest.skills.map(nativeSkillPath);
+  for (const excluded of excludedSkillPaths) {
+    if (skills.includes(excluded)) {
+      throw new Error(`mattpocock-skills manifest must exclude ${excluded}`);
+    }
+    const excludedItem = await lstat(path.join(pluginRoot, excluded)).catch((error) => {
+      if (error.code !== "ENOENT") throw error;
+    });
+    if (excludedItem) throw new Error(`mattpocock-skills package must exclude ${excluded}`);
+  }
+  for (const skill of skills) {
+    if (excludedSkillPaths.some((excluded) => path.posix.basename(excluded) === path.posix.basename(skill))) {
+      throw new Error(`mattpocock-skills must not publish the excluded skill at ${skill}`);
+    }
+    const skillFile = path.join(pluginRoot, skill, "SKILL.md");
+    await assertContained(pluginRoot, skillFile);
+    await validateSkill(skillFile);
+  }
+}
+
 export async function validateLocalPlugins(repoRoot, catalog) {
   const schema = JSON.parse(
     await readFile(path.join(repoRoot, "schemas", "agent-plugin-1.0.schema.json"), "utf8"),
@@ -97,16 +125,22 @@ export async function validateLocalPlugins(repoRoot, catalog) {
   )) {
     const pluginRoot = path.resolve(repoRoot, entry.source.path);
     await assertContained(repoRoot, pluginRoot);
-    for (const required of ["plugin.json", "LICENSE", "THIRD_PARTY_NOTICES.md"]) {
+    const nativeLayout = entry.name === "mattpocock-skills";
+    const manifestFile = nativeLayout ? mattManifestPath : "plugin.json";
+    for (const required of [manifestFile, "LICENSE", "THIRD_PARTY_NOTICES.md"]) {
       const requiredPath = path.join(pluginRoot, required);
+      await assertContained(pluginRoot, requiredPath);
       if (!(await lstat(requiredPath)).isFile()) {
         throw new Error(`${entry.name} must include ${required}`);
       }
     }
 
-    const manifest = JSON.parse(
-      await readFile(path.join(pluginRoot, "plugin.json"), "utf8"),
-    );
+    if (nativeLayout) {
+      await validateMattPlugin(pluginRoot);
+      continue;
+    }
+
+    const manifest = JSON.parse(await readFile(path.join(pluginRoot, manifestFile), "utf8"));
     if (!validateManifest(manifest)) {
       throw new Error(
         `${entry.name} plugin.json is invalid: ${JSON.stringify(validateManifest.errors)}`,
@@ -180,7 +214,7 @@ export async function verifyExternalSource(entry, fetchImpl = fetch) {
   const commitUrl = `https://api.github.com/repos/${repo}/commits/${encodeURIComponent(revision)}`;
   await requireResponse(await fetchImpl(commitUrl, { headers, signal: AbortSignal.timeout(30_000) }), entry, "commit");
 
-  const markers = externalMarkers[entry.name];
+  const markers = packageMarkers[entry.name];
   if (!markers) {
     throw new Error(`${entry.name} has no declared package marker validation`);
   }
