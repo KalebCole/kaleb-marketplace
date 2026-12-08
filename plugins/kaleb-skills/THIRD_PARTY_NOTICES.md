@@ -18,10 +18,12 @@ This plugin contains frozen copies of reviewed upstream skill files.
 
 - Source repository: `https://github.com/upstash/context7`
 - Source branch: `master`
-- Reviewed commit: `ef472a4912d594fdd193a5f929fab4c62796e287`
+- Reviewed commit: `11041b131ad665fd6b81445421c67a67d57a2b26`
 - Original source path: `skills/find-docs/SKILL.md`
 - Source skill name: `find-docs`
-- Copied file: `skills/find-context7-docs/SKILL.md`
+- Copied files:
+  - `skills/find-context7-docs/SKILL.md`
+
 - Reviewed license path: `LICENSE`
 - Copyright notice: `Copyright (c) 2021 Upstash, Inc.`
 - License status: MIT; `LICENSE` in this plugin reproduces the reviewed MIT
@@ -103,9 +105,11 @@ Claude-dependent helpers.
 ## `obsidian-cli`
 
 - Source repository: `https://github.com/obsidianmd/obsidian-skills`
-- Reviewed commit: `3ccff5338ea700537839b21900aa5358a0402c98`
+- Reviewed commit: `9c9560a870fd490b0e1a847f2c8401a50e2d931d`
 - Original source path: `plugins/obsidian/skills/obsidian-cli/SKILL.md`
-- Copied file: `skills/obsidian-cli/SKILL.md`
+- Copied files:
+  - `skills/obsidian-cli/SKILL.md`
+
 - Reviewed license path: `LICENSE`
 - Copyright notice:
   `Copyright (c) 2026 Steph Ango (@kepano)`
@@ -115,7 +119,7 @@ Claude-dependent helpers.
 ## `obsidian-markdown`
 
 - Source repository: `https://github.com/obsidianmd/obsidian-skills`
-- Reviewed commit: `3ccff5338ea700537839b21900aa5358a0402c98`
+- Reviewed commit: `9c9560a870fd490b0e1a847f2c8401a50e2d931d`
 - Original source path: `plugins/obsidian/skills/obsidian-markdown/SKILL.md`
 - Copied files:
   - `skills/obsidian-markdown/SKILL.md`
@@ -131,7 +135,7 @@ Claude-dependent helpers.
 ## `i-have-adhd`
 
 - Source repository: `https://github.com/ayghri/i-have-adhd`
-- Reviewed commit: `1ecea1993b7fce257ffbd686c070948b5e07eda6`
+- Reviewed commit: `a4335cffce3664fbbd2731f6f7f376972641a3d8`
 - Original source path: `skills/i-have-adhd/`
 - Copied files:
   - `skills/i-have-adhd/SKILL.md`
