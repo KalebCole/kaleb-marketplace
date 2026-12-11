@@ -113,6 +113,7 @@ test("kaleb-skills plugin ships the frozen reviewed skills and notices", async (
   assert.deepEqual(skillDirectories, [
     "bro",
     "find-context7-docs",
+    "goated-handoff",
     "i-have-adhd",
     "obsidian-cli",
     "obsidian-markdown",
@@ -144,6 +145,7 @@ test("kaleb-skills plugin ships the frozen reviewed skills and notices", async (
           ["obsidian-cli", "https://github.com/obsidianmd/obsidian-skills"],
           ["obsidian-markdown", "https://github.com/obsidianmd/obsidian-skills"],
           ["i-have-adhd", "https://github.com/ayghri/i-have-adhd"],
+          ["goated-handoff", "https://github.com/gholtzap/goated-prompts"],
         ],
       );
     });
@@ -215,8 +217,8 @@ test("kaleb-skills plugin ships the frozen reviewed skills and notices", async (
 
 });
 
-test("user-invoked router skills disable model invocation", async () => {
-  for (const skillName of ["prune-for-agents", "skill-grill"]) {
+test("user-invoked skills disable model invocation", async () => {
+  for (const skillName of ["goated-handoff", "prune-for-agents", "skill-grill"]) {
     const skillDocument = await readFile(path.join(skillRoot, skillName, "SKILL.md"), "utf8");
     const frontmatter = parseFrontmatter(skillDocument);
 
