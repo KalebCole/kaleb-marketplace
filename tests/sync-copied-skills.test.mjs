@@ -13,12 +13,14 @@ test("copied skill updater reads every upstream source from notices", async () =
   const sources = sections(notices).map(sourceDetails);
   assert.deepEqual(sources.map(({ name }) => name), [
     "bro", "find-context7-docs", "skill-creator", "obsidian-cli", "obsidian-markdown", "i-have-adhd",
+    "goated-handoff",
   ]);
   assert.equal(sources[2].sourceDir, "skills/skill-creator");
   assert.equal(sources[1].sourceDir, "skills/find-docs");
   assert.equal(sources[1].sourceName, "find-docs");
   assert.equal(sources[1].branch, "master");
   assert.equal(sources[2].automatedUpdates, false);
+  assert.equal(sources.find(({ name }) => name === "goated-handoff").automatedUpdates, false);
 });
 
 test("copied skill updater reads the current Obsidian source paths and repository", async () => {

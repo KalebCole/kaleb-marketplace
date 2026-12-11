@@ -68,6 +68,15 @@ client and update `kaleb-skills`. Removing a marketplace listing does not
 uninstall existing copies. Remove any personal copy of the skill after the
 updated bundle is installed to avoid duplicate entries.
 
+### Handoff prompt skill
+
+`goated-handoff` is included in `kaleb-skills` 2.7.0 and later. Invoke it
+explicitly with `$goated-handoff` in Codex. It writes a Markdown prompt that
+you can copy and paste to another trusted agent. It links to existing files,
+plans, and other artifacts instead of repeating their contents.
+
+This addition does not change Matt Pocock's plugin or its `handoff` skill.
+
 ### Matt Pocock's skills
 
 The `mattpocock-skills` entry uses Matt's upstream plugin and its published

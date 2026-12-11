@@ -144,3 +144,28 @@ Claude-dependent helpers.
 - All 3 files, including invocation metadata, are copied without changes from
   upstream v0.4.1. Activation is manual. Only the skill directory is distributed;
   upstream plugin manifests and hooks are outside this package.
+
+## `goated-handoff`
+
+- Source repository: `https://github.com/gholtzap/goated-prompts`
+- Reviewed commit: `4e7c4f4c71dcbdccbe5ae91f606e6f9a61396785`
+- Original source path: `skills/handoff-prompt/SKILL.md`
+- Source skill name: `handoff-prompt`
+- Automated source updates: `disabled`
+- Copied file: `skills/goated-handoff/SKILL.md`
+- Reviewed license path: `LICENSE`
+- Copyright notice: `Copyright (c) 2026 gholtzap`
+- License status: MIT; the complete source license is included in this plugin's
+  `LICENSE`.
+- Local adjustments: uses the maintained variant from
+  <https://github.com/KalebCole/kaleb-marketplace/pull/163> at commit
+  `900bc2be521bf1f65fa114e9156684d5562a0c4d`, with its frontmatter `name`
+  changed from `handoff` to `goated-handoff` and its inline credit sentence
+  removed. The skill retains Mitchell Hashimoto's prompt, the revised
+  description, and the instruction to reference existing artifacts instead of
+  duplicating their contents.
+- Artifact-linking source:
+  <https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/handoff/SKILL.md>.
+  Its MIT license and `Copyright (c) 2026 Matt Pocock` notice are already
+  reproduced in this plugin's `LICENSE`.
+- Automated source updates are disabled to preserve this local variant.
