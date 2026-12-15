@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "designer",
+  "version": "1.0.0",
+  "description": "A design partner: a designer agent plus the skills it uses. Evidence first, state machine, HTML artboards, Playwright checks, optional ffmpeg demo mp4, spec and tokens handoff.",
+  "author": {
+    "name": "Kaleb Cole",
+    "url": "https://github.com/KalebCole"
+  },
+  "homepage": "https://github.com/KalebCole/kaleb-marketplace/tree/main/plugins/designer",
+  "repository": "https://github.com/KalebCole/kaleb-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "ui",
+    "ux",
+    "mockup",
+    "playwright",
+    "agent",
+    "skills"
+  ]
+}

@@ -19,6 +19,16 @@
       "category": "Productivity"
     },
     {
+      "name": "designer",
+      "source": {
+        "source": "github",
+        "repo": "KalebCole/kaleb-marketplace",
+        "path": "plugins/designer",
+        "ref": "main"
+      },
+      "category": "Design"
+    },
+    {
       "name": "humanizer",
       "source": {
         "source": "github",

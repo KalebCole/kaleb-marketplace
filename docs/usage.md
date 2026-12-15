@@ -77,6 +77,15 @@ plans, and other artifacts instead of repeating their contents.
 
 This addition does not change Matt Pocock's plugin or its `handoff` skill.
 
+### Designer plugin
+
+The `designer` plugin installs a design agent and the skills it uses. It works from
+plain HTML artboards, Playwright screenshots and ffmpeg, so it needs no design app.
+GitHub Copilot (CLI and app) and Claude Code load the custom agent from the plugin.
+Codex does not load plugin agents, so it gets the same workflow as the
+`designer-workflow` skill. See [the plugin README](../plugins/designer/README.md)
+for prerequisites and usage.
+
 ### Matt Pocock's skills
 
 The `mattpocock-skills` entry uses Matt's upstream plugin and its published

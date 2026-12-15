@@ -21,6 +21,14 @@ const externalMarkers = {
     "plugins/kaleb-skills/LICENSE",
     "plugins/kaleb-skills/THIRD_PARTY_NOTICES.md",
   ],
+  designer: [
+    "plugins/designer/plugin.json",
+    "plugins/designer/com.github.copilot/agents/designer.agent.md",
+    "plugins/designer/agents/designer.md",
+    "plugins/designer/skills/designer-workflow/SKILL.md",
+    "plugins/designer/LICENSE",
+    "plugins/designer/THIRD_PARTY_NOTICES.md",
+  ],
   humanizer: [".claude-plugin/plugin.json", "SKILL.md", "LICENSE"],
   "visual-explainer": [
     "plugins/visual-explainer/.claude-plugin/plugin.json",
