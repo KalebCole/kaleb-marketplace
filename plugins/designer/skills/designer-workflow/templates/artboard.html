@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Real device or viewport size. Use WIDTHxHEIGHT or WIDTHxHEIGHT@SCALE, for example 390x844@2. -->
+<meta name="artboard" content="1280x800">
+<title>Screen name, state name</title>
+<style>
+  :root {
+    /* Replace with the product's real tokens. */
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --ink: #1c1b19;
+    --ink-soft: #5c5a55;
+    --line: rgba(28, 27, 25, 0.12);
+    --accent: #2a5bd7;
+    --radius: 12px;
+    --space: 8px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --press-scale: 0.97;
+    --fade: 120ms;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.5 var(--font);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden; /* an artboard is exactly one screen */
+  }
+  .screen { width: 100vw; height: 100vh; display: grid; place-items: center; padding: calc(var(--space) * 4); }
+  .focus { max-width: 560px; }
+  h1 { margin: 0 0 var(--space); font-size: 32px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+  p { margin: 0; color: var(--ink-soft); }
+
+  button {
+    min-height: 44px; min-width: 44px; padding: 0 20px;
+    border: 0; border-radius: var(--radius);
+    background: var(--accent); color: #fff; font: 500 16px/1 var(--font);
+    transition: transform 160ms var(--ease-out);
+  }
+  button:active { transform: scale(var(--press-scale)); } /* press down, do not lift */
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .enter { animation: rise 240ms var(--ease-out) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .enter { animation: fade var(--fade) linear both; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    button { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="screen">
+    <section class="focus enter">
+      <h1>One focus for this screen</h1>
+      <p>Real copy at real length. No filler.</p>
+      <p style="margin-top: 24px"><button type="button">Primary action</button></p>
+    </section>
+  </main>
+</body>
+</html>

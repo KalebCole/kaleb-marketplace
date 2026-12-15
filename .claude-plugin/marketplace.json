@@ -18,6 +18,16 @@
       "category": "Productivity"
     },
     {
+      "name": "designer",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/KalebCole/kaleb-marketplace.git",
+        "path": "plugins/designer",
+        "ref": "main"
+      },
+      "category": "Design"
+    },
+    {
       "name": "humanizer",
       "source": {
         "source": "url",
